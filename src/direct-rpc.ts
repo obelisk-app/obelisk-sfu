@@ -58,8 +58,10 @@ function handleUpgrade(
   url: URL,
   deps: DirectRpcDeps,
 ): void {
-  const channelId = (url.searchParams.get('channelId') ?? '').trim().toLowerCase();
-  if (!/^[0-9a-f]+$/.test(channelId)) {
+  const rawId = (url.searchParams.get('channelId') ?? '').trim();
+  // NIP-29 group IDs can be slugs. Preserve their case for the signed e tag.
+  const channelId = /^[0-9a-f]+$/i.test(rawId) ? rawId.toLowerCase() : rawId;
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(channelId)) {
     socket.destroy();
     return;
   }
