@@ -760,7 +760,11 @@ export class MediasoupRoom {
   }
 
   handleDirectDisconnect(pubkey: Hex, clientId: string): void {
-    const peer = this.peers.get(peerKey(pubkey, clientId));
+    const key = peerKey(pubkey, clientId);
+    // Cleanup unregisters this socket first. A reconnect may already own
+    // the same device's transports by the time the old socket closes.
+    if (this.directSessions.has(key)) return;
+    const peer = this.peers.get(key);
     if (!peer) return;
     this.dropStalePeer(peer, 'direct-rpc-disconnect');
   }

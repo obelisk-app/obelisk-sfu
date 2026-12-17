@@ -134,6 +134,7 @@ function handleUpgrade(
   );
 
   async function handleText(text: string): Promise<void> {
+    if (closing || cleaned) return;
     let msg: unknown;
     try { msg = JSON.parse(text); }
     catch {
@@ -178,6 +179,8 @@ function handleUpgrade(
           return;
         }
         room = await deps.rooms.start(channelId, verifiedPubkey, DEFAULT_RULES);
+        // Room startup can outlive the auth timer or the socket itself.
+        if (closing || cleaned) return;
       }
       pubkey = verifiedPubkey;
       clientId = authClientId;
