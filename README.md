@@ -73,6 +73,8 @@ Everyone else is rejected with close code **4403**. The SFU answers this itself,
 
 Open `/admin` and sign in with the operator key (NIP-98). From there you manage who can call: npub, hex or NIP-05, shown with names and pictures. You can also check relay health and spawn synthetic test peers.
 
+The console checks its HttpOnly cookie on reload. To start a new session, choose a browser extension (NIP-07) or a signer app (NIP-46) and review the kind 27235 request for `POST /admin/session` on this origin. The client checks the selected public key, request and signature before sending it. The server enforces operator access. Sign out revokes the session; retry if the server is unavailable. The dialog uses memory-only pairing and requests `sign_event:27235` from remote signers. The admin build needs `admin-ui/vendor/nostr-wot-ui-2.0.1-obelisk.9.tgz` from the [Obelisk SDK fork](https://github.com/Fabricio333/nostr-wot-sdk/tree/ui-v2.0.1-obelisk.9/packages/ui), with `nostr-wot-sdk@3.0.1`.
+
 <table>
 <tr>
 <td width="50%"><img src="docs/readme/console-overview.jpg" alt="Console overview: active rooms, calls, voice channels, relay health, SFU identity"></td>

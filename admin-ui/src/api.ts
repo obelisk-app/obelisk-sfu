@@ -102,8 +102,8 @@ async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const api = {
   session: () => req<Session>('/admin/session'),
   /** One NIP-98 signature (Authorization header) → session cookie. */
-  login: (authorization: string) =>
-    req<Session>('/admin/session', { method: 'POST', headers: { authorization } }),
+  login: (authorization: string, signal: AbortSignal) =>
+    req<Session>('/admin/session', { method: 'POST', headers: { authorization }, signal }),
   logout: () => req<{ ok: boolean }>('/admin/session', { method: 'DELETE' }),
 
   state: () => req<Snapshot>('/admin/state'),

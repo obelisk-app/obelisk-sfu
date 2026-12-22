@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@nostr-wot/signers": "^1.2.0",
-    "@nostr-wot/ui": "^0.7.1",
+    "@nostr-wot/ui": "file:vendor/nostr-wot-ui-2.0.1-obelisk.9.tgz",
     "nostr-tools": "^2.24.1",
+    "nostr-wot-sdk": "3.0.1",
     "preact": "^10.19.3"
   },
   "devDependencies": {

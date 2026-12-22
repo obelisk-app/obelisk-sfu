@@ -3,10 +3,8 @@
 // so the 5 s refresh costs no signatures; a 401 means the session expired
 // and drops back to the login screen.
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { useLogout, useSigner } from '@nostr-wot/ui'
-import type { NostrSigner } from '@nostr-wot/signers'
+import { clearPersistedNip46, clearPersistedNsec } from '@nostr-wot/ui'
 import { api, Session, Snapshot, UnauthorizedError } from '../api'
-import { clearStoredSigners } from '../auth'
 import { profileName, useProfiles } from '../profiles'
 import { toast } from './toast'
 import { Avatar, Icon, shortNpub } from './ui'
@@ -43,15 +41,16 @@ export function Console({ session, onLogout }: { session: Session; onLogout: () 
   const [drawer, setDrawer] = useState(false)
   const [live, setLive] = useState(true)
   const failures = useRef(0)
-  const signer = useSigner() as NostrSigner | null
-  const sdkLogout = useLogout()
   const profiles = useProfiles([session.pubkey])
   const me = session.pubkey ? profiles.get(session.pubkey) : undefined
 
   const logout = async () => {
-    await api.logout().catch(() => {})
-    await clearStoredSigners(signer)
-    await sdkLogout().catch(() => {})
+    // Clear legacy remembered signers only on explicit sign-out.
+    await Promise.allSettled([clearPersistedNip46(), clearPersistedNsec()])
+    try { await api.logout() } catch {
+      toast.err('Could not end the operator session. Please retry.')
+      return
+    }
     onLogout()
   }
 
