@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@nostr-wot/ui": "file:vendor/nostr-wot-ui-2.0.1-obelisk.9.tgz",
+    "@nostr-wot/ui": "file:vendor/nostr-wot-ui-2.0.1-obelisk.10.tgz",
     "nostr-tools": "^2.24.1",
-    "nostr-wot-sdk": "3.0.1",
+    "nostr-wot-sdk": "3.0.2",
     "preact": "^10.19.3"
   },
   "devDependencies": {
